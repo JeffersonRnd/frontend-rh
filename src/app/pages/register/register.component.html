@@ -1,0 +1,113 @@
+<div class="split">
+
+  <!-- Panel de marca -->
+  <aside class="brand-panel">
+    <div class="brand-glow"></div>
+    <div class="brand-content">
+      <div class="brand-mark">
+        <mat-icon>hotel</mat-icon>
+      </div>
+      <h1>Hotel<br>Reservas</h1>
+      <p class="brand-tagline">Gestiona estancias, habitaciones y huéspedes desde un solo lugar.</p>
+
+      <ul class="brand-features">
+        <li><mat-icon>event_available</mat-icon> Reservas en tiempo real</li>
+        <li><mat-icon>meeting_room</mat-icon> Control de habitaciones</li>
+        <li><mat-icon>groups</mat-icon> Panel para huéspedes y admins</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Panel de formulario -->
+  <main class="form-panel">
+    <div class="form-box">
+
+      <div class="form-tabs">
+        <a routerLink="/login" class="tab">Iniciar sesión</a>
+        <span class="tab tab-active">Registrarse</span>
+      </div>
+
+      <h2 class="form-title">Crear cuenta</h2>
+      <p class="form-subtitle">Completa tus datos para registrarte</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Usuario</mat-label>
+          <input matInput formControlName="username"/>
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Correo</mat-label>
+          <input matInput formControlName="correo" type="email"/>
+          <mat-icon matSuffix>email</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña</mat-label>
+          <input matInput formControlName="password"
+            [type]="hidePassword ? 'password' : 'text'"/>
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-hint>Mínimo 6 caracteres</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Tipo de cuenta</mat-label>
+          <mat-select formControlName="rol">
+            <mat-option value="HUESPED">Huésped</mat-option>
+            <mat-option value="ADMIN">Administrador</mat-option>
+          </mat-select>
+          <mat-icon matSuffix>badge</mat-icon>
+        </mat-form-field>
+
+        <!-- Datos personales del Huésped -->
+        @if (esHuesped) {
+          <mat-divider style="margin: 12px 0;"></mat-divider>
+          <p class="form-subtitle">Datos personales</p>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nombre</mat-label>
+            <input matInput formControlName="nombre"/>
+            <mat-icon matSuffix>badge</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Apellido</mat-label>
+            <input matInput formControlName="apellido"/>
+            <mat-icon matSuffix>badge</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>DNI</mat-label>
+            <input matInput formControlName="dni"/>
+            <mat-icon matSuffix>badge</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Teléfono</mat-label>
+            <input matInput formControlName="telefono"/>
+            <mat-icon matSuffix>phone</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Dirección</mat-label>
+            <input matInput formControlName="direccion"/>
+            <mat-icon matSuffix>home</mat-icon>
+          </mat-form-field>
+        }
+
+        <button mat-raised-button class="full-width btn-login"
+          type="submit" [disabled]="form.invalid || loading">
+          <mat-icon>how_to_reg</mat-icon>
+          {{ loading ? 'Registrando...' : 'Crear cuenta' }}
+        </button>
+      </form>
+
+      <p class="register-hint">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+    </div>
+  </main>
+
+</div>

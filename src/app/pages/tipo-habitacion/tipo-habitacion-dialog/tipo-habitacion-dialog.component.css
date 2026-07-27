@@ -1,0 +1,8 @@
+.dialog-wrapper { min-width: 480px; }
+.dialog-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 20px 24px 8px; color: #1a237e;
+}
+.dialog-header h2 { margin: 0; font-size: 20px; }
+.dialog-form { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; }
+.full { width: 100%; }

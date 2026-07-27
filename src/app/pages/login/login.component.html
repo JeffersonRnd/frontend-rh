@@ -1,0 +1,61 @@
+<div class="split">
+
+  <!-- Panel de marca -->
+  <aside class="brand-panel">
+    <div class="brand-glow"></div>
+    <div class="brand-content">
+      <div class="brand-mark">
+        <mat-icon>hotel</mat-icon>
+      </div>
+      <h1>Hotel<br>Reservas</h1>
+      <p class="brand-tagline">Gestiona estancias, habitaciones y huéspedes desde un solo lugar.</p>
+
+      <ul class="brand-features">
+        <li><mat-icon>event_available</mat-icon> Reservas en tiempo real</li>
+        <li><mat-icon>meeting_room</mat-icon> Control de habitaciones</li>
+        <li><mat-icon>groups</mat-icon> Panel para huéspedes y admins</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Panel de formulario -->
+  <main class="form-panel">
+    <div class="form-box">
+
+      <div class="form-tabs">
+        <span class="tab tab-active">Iniciar sesión</span>
+        <a routerLink="/register" class="tab">Registrarse</a>
+      </div>
+
+      <h2 class="form-title">Bienvenido de nuevo</h2>
+      <p class="form-subtitle">Ingresa tus credenciales para continuar</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Usuario</mat-label>
+          <input matInput formControlName="username" autocomplete="username"/>
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña</mat-label>
+          <input matInput formControlName="password"
+            [type]="hidePassword ? 'password' : 'text'"
+            autocomplete="current-password"/>
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <button mat-raised-button class="full-width btn-login"
+          type="submit" [disabled]="form.invalid || loading">
+          <mat-icon>login</mat-icon>
+          {{ loading ? 'Ingresando...' : 'Iniciar sesión' }}
+        </button>
+      </form>
+
+      <p class="register-hint">¿No tienes cuenta? <a routerLink="/register">Regístrate aquí</a></p>
+    </div>
+  </main>
+
+</div>

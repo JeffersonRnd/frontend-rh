@@ -1,0 +1,52 @@
+/* You can add global styles to this file, and also import other style files */
+.cancel-button {
+  background-color: red !important;
+  color: white !important;
+}
+
+/* ===== Responsive ===== */
+
+/* Tablas: scroll horizontal en vez de desbordarse o aplastarse */
+.table-card {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table-card table {
+  min-width: 600px;
+}
+
+/* Diálogos (mat-dialog): que no se corten en pantallas chicas */
+@media (max-width: 600px) {
+  .mat-mdc-dialog-container {
+    max-width: 92vw !important;
+  }
+  .cdk-overlay-pane {
+    max-width: 92vw !important;
+    width: 92vw !important;
+  }
+}
+
+/* Encabezados de página: que el botón baje de línea en vez de encimarse */
+@media (max-width: 600px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 12px;
+  }
+  .page-header button {
+    width: 100%;
+  }
+  .page-container {
+    padding: 12px !important;
+  }
+}
+
+/* Formularios de diálogo: dos columnas a una sola en móvil */
+@media (max-width: 480px) {
+  .form-row {
+    flex-direction: column;
+  }
+  .form-row .half {
+    width: 100% !important;
+  }
+}

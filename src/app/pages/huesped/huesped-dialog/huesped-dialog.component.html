@@ -1,0 +1,74 @@
+<div class="dialog-header">
+  <mat-icon>{{ $isEdit() ? 'edit' : 'person_add' }}</mat-icon>
+  <h2>{{ $isEdit() ? 'Editar Huésped' : 'Nuevo Huésped' }}</h2>
+</div>
+
+<mat-dialog-content>
+  <form [formGroup]="$form()" (submit)="operate()" class="dialog-form">
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half">
+        <mat-label>Nombre</mat-label>
+        <input matInput formControlName="nombre">
+        <mat-icon matSuffix>person</mat-icon>
+        @if ($f()['nombre'].errors?.['required'] && $f()['nombre'].touched) {
+          <mat-error>Requerido</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half">
+        <mat-label>Apellido</mat-label>
+        <input matInput formControlName="apellido">
+        <mat-icon matSuffix>person_outline</mat-icon>
+        @if ($f()['apellido'].errors?.['required'] && $f()['apellido'].touched) {
+          <mat-error>Requerido</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half">
+        <mat-label>DNI</mat-label>
+        <input matInput formControlName="dni" maxlength="8">
+        <mat-icon matSuffix>badge</mat-icon>
+        @if ($f()['dni'].errors?.['required'] && $f()['dni'].touched) {
+          <mat-error>Requerido</mat-error>
+        }
+        @if ($f()['dni'].errors?.['minlength'] && $f()['dni'].touched) {
+          <mat-error>Debe tener 8 dígitos</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half">
+        <mat-label>Teléfono</mat-label>
+        <input matInput formControlName="telefono">
+        <mat-icon matSuffix>phone</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Correo</mat-label>
+      <input matInput formControlName="correo" type="email">
+      <mat-icon matSuffix>email</mat-icon>
+      @if ($f()['correo'].errors?.['email'] && $f()['correo'].touched) {
+        <mat-error>Correo inválido</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Dirección</mat-label>
+      <input matInput formControlName="direccion">
+      <mat-icon matSuffix>home</mat-icon>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button (click)="close()">
+    <mat-icon>close</mat-icon> Cancelar
+  </button>
+  <button mat-raised-button color="primary" (click)="operate()">
+    <mat-icon>save</mat-icon> Guardar
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,36 @@
+<div class="dialog-header">
+  <mat-icon>{{ $isEdit() ? 'edit' : 'add_circle' }}</mat-icon>
+  <h2>{{ $isEdit() ? 'Editar Tipo de Habitación' : 'Nuevo Tipo de Habitación' }}</h2>
+</div>
+
+<mat-dialog-content>
+  <form [formGroup]="$form()" (submit)="operate()" class="dialog-form">
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Nombre</mat-label>
+      <input matInput placeholder="Ej: Suite" formControlName="nombre">
+      <mat-icon matSuffix>category</mat-icon>
+      @if ($f()['nombre'].errors?.['required'] && $f()['nombre'].touched) {
+        <mat-error>El nombre es requerido</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Descripción</mat-label>
+      <textarea matInput rows="3" placeholder="Descripción del tipo" formControlName="descripcion"></textarea>
+      @if ($f()['descripcion'].errors?.['required'] && $f()['descripcion'].touched) {
+        <mat-error>La descripción es requerida</mat-error>
+      }
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button (click)="close()">
+    <mat-icon>close</mat-icon> Cancelar
+  </button>
+  <button mat-raised-button color="primary" (click)="operate()">
+    <mat-icon>save</mat-icon> Guardar
+  </button>
+</mat-dialog-actions>

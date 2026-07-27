@@ -1,0 +1,90 @@
+<div class="dialog-header">
+  <mat-icon>{{ $isEdit() ? 'edit_calendar' : 'book_online' }}</mat-icon>
+  <h2>{{ $isEdit() ? 'Editar Reserva' : 'Nueva Reserva' }}</h2>
+</div>
+
+<mat-dialog-content>
+  <form [formGroup]="$form()" class="dialog-form">
+
+    @if (isAdmin()) {
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Huésped</mat-label>
+        <mat-select formControlName="huesped" [compareWith]="compareObj">
+          @for (h of $huespedes(); track h.id) {
+            <mat-option [value]="h">{{h.nombre}} {{h.apellido}} — {{h.dni}}</mat-option>
+          }
+        </mat-select>
+        <mat-icon matSuffix>person</mat-icon>
+      </mat-form-field>
+    }
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Habitación</mat-label>
+      <mat-select formControlName="habitacion" [compareWith]="compareObj"
+        (selectionChange)="onHabitacionChange($event.value)">
+        @for (h of $habitaciones(); track h.id) {
+          <mat-option [value]="h">
+            N° {{h.numero}} — {{h.tipoHabitacion?.nombre}} — S/. {{h.precioPorNoche}}/noche
+          </mat-option>
+        }
+      </mat-select>
+      <mat-icon matSuffix>bed</mat-icon>
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half">
+        <mat-label>Fecha de Ingreso</mat-label>
+        <input matInput [matDatepicker]="pickerIngreso" formControlName="fechaIngreso"
+          readonly>
+        <mat-datepicker-toggle matIconSuffix [for]="pickerIngreso"></mat-datepicker-toggle>
+        <mat-datepicker #pickerIngreso></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half">
+        <mat-label>Fecha de Salida</mat-label>
+        <input matInput [matDatepicker]="pickerSalida" formControlName="fechaSalida"
+          readonly>
+        <mat-datepicker-toggle matIconSuffix [for]="pickerSalida"></mat-datepicker-toggle>
+        <mat-datepicker #pickerSalida></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    @if ($noches() > 0) {
+      <div class="resumen-box">
+        <mat-icon>calculate</mat-icon>
+        <span>
+          <strong>{{$noches()}} noche(s)</strong> ×
+          S/. {{$habitacionSel()?.precioPorNoche ?? 0}} =
+          <strong class="total"> S/. {{$total()}}</strong>
+        </span>
+      </div>
+    }
+
+    @if (isAdmin()) {
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Estado</mat-label>
+        <mat-select formControlName="estado">
+          @for (e of estados; track e) {
+            <mat-option [value]="e">{{e}}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Observaciones</mat-label>
+      <textarea matInput formControlName="observaciones" rows="2"
+        placeholder="Indicación especial..."></textarea>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button (click)="close()">
+    <mat-icon>close</mat-icon> Cancelar
+  </button>
+  <button mat-raised-button color="primary" (click)="operate()">
+    <mat-icon>save</mat-icon> Guardar
+  </button>
+</mat-dialog-actions>

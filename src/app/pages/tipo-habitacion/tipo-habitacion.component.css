@@ -1,0 +1,23 @@
+.page-container { padding: 24px; }
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 22px;
+  color: #1a237e;
+}
+.page-subtitle { color: #888; margin: 4px 0 0; font-size: 13px; }
+.search-field { width: 100%; margin-bottom: 16px; }
+.table-card { border-radius: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; }
+.table-row:hover { background: #f0f4ff; }
+.desc-cell { color: #555; font-size: 13px; }
+.no-data { padding: 32px; text-align: center; color: #999; }
+th.mat-header-cell { color: #1a237e; font-weight: 600; font-size: 13px; }
